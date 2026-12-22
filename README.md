@@ -246,6 +246,34 @@ La page `index.html` s'abonne à ce flux avec `EventSource` et trace une courbe 
 | Flux d'analyse | Ouvrir `http://localhost:8080/analytics` : une map `{"P1":..,"P2":..}` chaque seconde |
 | Graphique temps réel | Ouvrir `http://localhost:8080/index.html` |
 
+### Captures d'écran
+
+Les sorties console ci-dessous sont les sorties réelles, mises en image. Captures réalisées avec un broker `apache/kafka:4.1.0`.
+
+**Graphique temps réel** (`/index.html`) : nombre de visites de `P1` (vert) et `P2` (rouge) par fenêtre de 5 s
+
+![Graphique temps réel](screenshots/graphique.png)
+
+**Flux d'analyse** (`/analytics`) : une map par seconde
+
+![Flux SSE analytics](screenshots/analytics.png)
+
+**Producteur REST** (`/publish?name=P1&topic=T2`)
+
+![Réponse de publish](screenshots/publish.png)
+
+**Consommateur** : événements du topic `T2` affichés dans la console de l'application
+
+![Console du consommateur](screenshots/consommateur.png)
+
+**Supplier** : événements du topic `T3`, un toutes les 200 ms environ
+
+![Topic T3](screenshots/topic-t3.png)
+
+**Kafka Streams** : compteurs par page dans le topic `T4`
+
+![Topic T4](screenshots/topic-t4.png)
+
 ## 7. Difficultés rencontrées
 
 - **`TimeWindows.of(...)` introuvable** : cette méthode a été supprimée dans les versions récentes de Kafka Streams. Elle est remplacée par `TimeWindows.ofSizeWithNoGrace(Duration.ofSeconds(5))`.
